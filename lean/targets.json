@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-050235-1EAE-MeerWeeksOneSidedStandardizedFifthMoment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be a Borel probability law on $\\mathbb{R}$, let $X(x)=x$, and write\n$$\nm=\\mathbb{E}_P[X],\\qquad v=\\mathbb{E}_P[(X-m)^2],\\qquad\n\\sigma=\\sqrt v,\\qquad\nD_5=\\frac{\\mathbb{E}_P[(X-m)^5]}{\\sigma^5}.\n$$\nLet $F(z)=z^3-z+z^{-1}-z^{-3}$ for $z\\ne 0$. Do the following two implications hold for every such law with $\\mathbb{E}_P[|X|^5]<\\infty$ and $v>0$?\n\n- For every $L\\in\\mathbb{R}$ such that $X\\ge L$ almost surely, $D_5\\ge F\\!\\left(\\frac{\\sigma}{m-L}\\right)$.\n- For every $U\\in\\mathbb{R}$ such that $X\\le U$ almost surely, $D_5\\le -F\\!\\left(\\frac{\\sigma}{U-m}\\right)$.\n\nReflection $X\\mapsto -X$ replaces $U$ by the lower bound $-U$, preserves the standard deviation and reverses the sign of $D_5$.",
+          "title": "Meer–Weeks conjecture on the standardized fifth moment of distributions bounded on one side",
+          "value": "The inequalities bound standardized fifth moments from the mean, variance and one support endpoint. They test whether the two-point expression controls laws with arbitrary support on the permitted side."
+        },
+        "zh": {
+          "statement": "设 $P$ 是 $\\mathbb{R}$ 上的 Borel 概率律，令 $X(x)=x$，记\n$$\nm=\\mathbb{E}_P[X],\\qquad v=\\mathbb{E}_P[(X-m)^2],\\qquad\n\\sigma=\\sqrt v,\\qquad\nD_5=\\frac{\\mathbb{E}_P[(X-m)^5]}{\\sigma^5}.\n$$\n对 $z\\ne 0$，令 $F(z)=z^3-z+z^{-1}-z^{-3}$。对每个满足 $\\mathbb{E}_P[|X|^5]<\\infty$ 且 $v>0$ 的概率律，以下两个蕴含式是否都成立？\n\n- 对每个满足 $X\\ge L$ 几乎处处的 $L\\in\\mathbb{R}$，有 $D_5\\ge F\\!\\left(\\frac{\\sigma}{m-L}\\right)$。\n- 对每个满足 $X\\le U$ 几乎处处的 $U\\in\\mathbb{R}$，有 $D_5\\le -F\\!\\left(\\frac{\\sigma}{U-m}\\right)$。\n\n反射 $X\\mapsto-X$ 将上界 $U$ 变为下界 $-U$，保持标准差并使 $D_5$ 变号。",
+          "title": "Meer–Weeks 单侧有界分布的标准化五阶矩猜想",
+          "value": "这两个不等式用均值、方差及一侧支撑端点约束标准化五阶矩，检验两点分布给出的表达式能否控制允许一侧具有任意支撑的概率律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David J. Meer",
+          "Eric R. Weeks"
+        ],
+        "locator": "PLOS ONE 19(2), e0297862, §3.3 “Higher order generalized moments,” Eq. (44) and the following sentences on the upper endpoint. See Eq. (43) for the signed argument, §2.4 Eqs. (28)–(29) for the reflection convention, and arXiv:2308.05006v2, §3.3, p. 10 for the same conjecture.",
+        "path": "README.md",
+        "prior_credit": "David J. Meer and Eric R. Weeks derived the two-point expression in Eq. (43), conjectured the lower and upper fifth-moment bounds and gave simulation evidence in Fig. 2b. The pinned TrureTuring declaration BoundedFifthMomentLimit.result proves both universal inequalities under the stated moment assumptions.",
+        "revision": "d174daa5ca6df7a22965c81f15456b729e532fb2",
+        "sha256": "4713a1e6221828760d3995df430e4fda7509a5270ff4ccf22a15cf2872543529"
+      },
+      "state": "preparing",
+      "target_digest": "fcd0da650d2a10884d7d8eb839c12d2be8e63ca3cdefae860b7e4220e69c5cd2"
+    }
+  }
 }
