@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be a Borel probability law on $\\mathbb{R}$, let $X(x)=x$, and write",
+      "id": "real-probability-law",
+      "lean_fragment": "∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathbb{E}_P[|X|^5]<\\infty$",
+      "id": "finite-fifth-absolute-moment",
+      "lean_fragment": "Integrable (fun x : ℝ => |x| ^ 5) μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m=\\mathbb{E}_P[X],\\qquad v=\\mathbb{E}_P[(X-m)^2],\\qquad\n\\sigma=\\sqrt v,\\qquad\nD_5=\\frac{\\mathbb{E}_P[(X-m)^5]}{\\sigma^5}.",
+      "id": "standardized-fifth-moment",
+      "lean_fragment": "let mean := ∫ x : ℝ, x ∂μ\n    let v := centralMoment id 2 μ\n    let σ := Real.sqrt v\n    let d₅ := centralMoment id 5 μ / σ ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$v>0$",
+      "id": "positive-variance",
+      "lean_fragment": "0 < v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F(z)=z^3-z+z^{-1}-z^{-3}$ for $z\\ne 0$.",
+      "id": "two-point-expression",
+      "lean_fragment": "noncomputable def meerWeeksFifthBound (z : ℝ) : ℝ :=\n  z ^ 3 - z + z⁻¹ - z⁻¹ ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $L\\in\\mathbb{R}$ such that $X\\ge L$ almost surely, $D_5\\ge F\\!\\left(\\frac{\\sigma}{m-L}\\right)$.",
+      "id": "lower-endpoint-bound",
+      "lean_fragment": "(∀ L : ℝ, (∀ᵐ x ∂μ, L ≤ x) → meerWeeksFifthBound (σ / (mean - L)) ≤ d₅)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $U\\in\\mathbb{R}$ such that $X\\le U$ almost surely, $D_5\\le -F\\!\\left(\\frac{\\sigma}{U-m}\\right)$.",
+      "id": "reflected-upper-endpoint-bound",
+      "lean_fragment": "(∀ U : ℝ, (∀ᵐ x ∂μ, x ≤ U) → d₅ ≤ -meerWeeksFifthBound (σ / (U - mean)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d174daa5ca6df7a22965c81f15456b729e532fb2",
+  "reading": {
+    "en": {
+      "contribution": "The target checks the lower inequality from Eq. (44) and its reflected upper inequality for arbitrary Borel probability laws with a finite fifth absolute moment and positive variance.",
+      "credit": "David J. Meer and Eric R. Weeks derived the two-point expression and posed the fifth-moment bounds in §3.3. Figure 2b gives numerical evidence. The fixed TrureTuring theorem BoundedFifthMomentLimit.result subsequently proves both inequalities.",
+      "motivation": "At fixed mean and variance, a support endpoint singles out a two-point law and a candidate sharp bound for the standardized fifth moment.",
+      "statement": "Let $P$ be a Borel probability law on $\\mathbb{R}$, let $X(x)=x$, and write\n$$\nm=\\mathbb{E}_P[X],\\qquad v=\\mathbb{E}_P[(X-m)^2],\\qquad\n\\sigma=\\sqrt v,\\qquad\nD_5=\\frac{\\mathbb{E}_P[(X-m)^5]}{\\sigma^5}.\n$$\nLet $F(z)=z^3-z+z^{-1}-z^{-3}$ for $z\\ne 0$. Do the following two implications hold for every such law with $\\mathbb{E}_P[|X|^5]<\\infty$ and $v>0$?\n\n- For every $L\\in\\mathbb{R}$ such that $X\\ge L$ almost surely, $D_5\\ge F\\!\\left(\\frac{\\sigma}{m-L}\\right)$.\n- For every $U\\in\\mathbb{R}$ such that $X\\le U$ almost surely, $D_5\\le -F\\!\\left(\\frac{\\sigma}{U-m}\\right)$.\n\nReflection $X\\mapsto -X$ replaces $U$ by the lower bound $-U$, preserves the standard deviation and reverses the sign of $D_5$.",
+      "title": "Meer–Weeks conjecture on the standardized fifth moment of distributions bounded on one side"
+    },
+    "zh": {
+      "contribution": "题目核验式 (44) 的下界及其反射上界，适用于具有有限五阶绝对矩且方差严格为正的任意实数 Borel 概率律。",
+      "credit": "David J. Meer 与 Eric R. Weeks 在 §3.3 推导了两点分布的公式并提出五阶矩上下界猜想，图 2b 给出数值证据。TrureTuring 的固定声明 BoundedFifthMomentLimit.result 证明了两个不等式。",
+      "motivation": "固定均值和方差后，指定一侧支撑端点即可确定相应的两点分布，并给出标准化五阶矩的候选最优界。",
+      "statement": "设 $P$ 是 $\\mathbb{R}$ 上的 Borel 概率律，令 $X(x)=x$，记\n$$\nm=\\mathbb{E}_P[X],\\qquad v=\\mathbb{E}_P[(X-m)^2],\\qquad\n\\sigma=\\sqrt v,\\qquad\nD_5=\\frac{\\mathbb{E}_P[(X-m)^5]}{\\sigma^5}.\n$$\n对 $z\\ne 0$，令 $F(z)=z^3-z+z^{-1}-z^{-3}$。对每个满足 $\\mathbb{E}_P[|X|^5]<\\infty$ 且 $v>0$ 的概率律，以下两个蕴含式是否都成立？\n\n- 对每个满足 $X\\ge L$ 几乎处处的 $L\\in\\mathbb{R}$，有 $D_5\\ge F\\!\\left(\\frac{\\sigma}{m-L}\\right)$。\n- 对每个满足 $X\\le U$ 几乎处处的 $U\\in\\mathbb{R}$，有 $D_5\\le -F\\!\\left(\\frac{\\sigma}{U-m}\\right)$。\n\n反射 $X\\mapsto-X$ 将上界 $U$ 变为下界 $-U$，保持标准差并使 $D_5$ 变号。",
+      "title": "Meer–Weeks 单侧有界分布的标准化五阶矩猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-050235-1EAE-MeerWeeksOneSidedStandardizedFifthMoment",
+  "review_scope": {
+    "boundary_cases": "For a lower bound, E[X−L]=0 would force X=L almost surely and v=0. Applying this observation to −X proves U−m>0 for any upper bound. Thus both evaluated ratios are positive and valid at m=0 as well. The almost-sure inequalities are inclusive, so the endpoint may carry mass.",
+    "correspondence": {
+      "conclusion": "For every lower endpoint L, D₅ ≥ F(σ/(m−L)). For every upper endpoint U, D₅ ≤ −F(σ/(U−m)). Each inequality applies when its endpoint bounds the law almost surely.",
+      "correspondence": "The lower endpoint uses the signed argument σ/(m−L) from Eq. (43). The upper endpoint uses σ/(m−U) = −σ/(U−m), so oddness of F gives the displayed negative sign. Equivalently, reflecting X preserves σ, negates m and D₅, and replaces an upper endpoint U by a lower endpoint −U. Pushforward to the real line preserves the moments and almost-sure endpoint hypotheses.",
+      "definitions": "The Borel law of a real random variable is represented by a probability measure μ and evaluation by id. The Bochner integral gives m, centralMoment id 2 gives v, and centralMoment id 5 divided by (sqrt v)^5 gives D₅. The powers in meerWeeksFifthBound specialize Eq. (43) at n=5.",
+      "hypotheses": "The probability law has finite fifth absolute moment and positive variance. Each implication tests its own almost-sure lower or upper bound. The coordinate m is unrestricted.",
+      "reviewer": "site-review-n_OWY_eKjpqYYHZp1QNHglf_RIlk2v_YG48GNEGRIaA",
+      "scope": "This is the explicit fifth-order conjecture of Eq. (44) with its upper counterpart. Eq. (39) concerns fourth-order bounds with two endpoints. The extrapolation in §3.3 and §4 to general orders and other moment relations has separate scope.",
+      "source_statement": "Meer and Weeks, PLOS ONE 19(2) e0297862, §3.3 Eq. (44) and the following upper-bound sentence, also in arXiv:2308.05006v2, p. 10. Eq. (43) gives the signed two-point expression, and §2.4 Eqs. (28)–(29) explain endpoint shifts and reflection."
+    },
+    "dependencies": "The frozen proposition imports Mathlib.Probability.Moments.Basic. Lean 4.35.0 independently compiled the frozen target and the pinned TrureTuring declaration with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Borel probability laws on ℝ and arbitrary real support endpoints, including laws with no finite endpoint on one side.",
+    "nonvacuity": "Fix m, v>0 and L<m. Put a=m−L and b=v/a. The centered two-point law with atoms −a and b and masses b/(a+b) and a/(a+b) has mean zero, variance ab=v and fifth moment ab(b−a)(a²+b²). It attains F(σ/a) after standardization. Reflection gives an attaining law for any U>m.",
+    "preparer": "site-publication-d174daa5ca6df7a22965c81f15456b729e532fb2",
+    "reviewer": "site-review-n_OWY_eKjpqYYHZp1QNHglf_RIlk2v_YG48GNEGRIaA",
+    "source_sha256": "4713a1e6221828760d3995df430e4fda7509a5270ff4ccf22a15cf2872543529",
+    "target_digest": "fcd0da650d2a10884d7d8eb839c12d2be8e63ca3cdefae860b7e4220e69c5cd2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David J. Meer",
+      "Eric R. Weeks"
+    ],
+    "locator": "PLOS ONE 19(2), e0297862, §3.3 “Higher order generalized moments,” Eq. (44) and the following sentences on the upper endpoint. See Eq. (43) for the signed argument, §2.4 Eqs. (28)–(29) for the reflection convention, and arXiv:2308.05006v2, §3.3, p. 10 for the same conjecture.",
+    "path": "README.md",
+    "prior_credit": "David J. Meer and Eric R. Weeks derived the two-point expression in Eq. (43), conjectured the lower and upper fifth-moment bounds and gave simulation evidence in Fig. 2b. The pinned TrureTuring declaration BoundedFifthMomentLimit.result proves both universal inequalities under the stated moment assumptions.",
+    "revision": "d174daa5ca6df7a22965c81f15456b729e532fb2",
+    "sha256": "4713a1e6221828760d3995df430e4fda7509a5270ff4ccf22a15cf2872543529"
+  },
+  "source_digest": "4713a1e6221828760d3995df430e4fda7509a5270ff4ccf22a15cf2872543529",
+  "sources": {
+    "README.md": {
+      "sha256": "4713a1e6221828760d3995df430e4fda7509a5270ff4ccf22a15cf2872543529"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Probability.Moments.Basic\n\nopen MeasureTheory ProbabilityTheory\n\n/-- Meer–Weeks's fifth central moment expression for a two-point distribution. -/\nnoncomputable def meerWeeksFifthBound (z : ℝ) : ℝ :=\n  z ^ 3 - z + z⁻¹ - z⁻¹ ^ 3\n\n/-- The lower bound and its reflected upper bound for real probability laws. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ],\n    Integrable (fun x : ℝ => |x| ^ 5) μ →\n    let mean := ∫ x : ℝ, x ∂μ\n    let v := centralMoment id 2 μ\n    let σ := Real.sqrt v\n    let d₅ := centralMoment id 5 μ / σ ^ 5\n    0 < v →\n      (∀ L : ℝ, (∀ᵐ x ∂μ, L ≤ x) → meerWeeksFifthBound (σ / (mean - L)) ≤ d₅) ∧\n      (∀ U : ℝ, (∀ᵐ x ∂μ, x ≤ U) → d₅ ≤ -meerWeeksFifthBound (σ / (U - mean)))\n",
+    "state": "preparing",
+    "target_digest": "fcd0da650d2a10884d7d8eb839c12d2be8e63ca3cdefae860b7e4220e69c5cd2"
+  },
+  "target_id": "proposition"
+}

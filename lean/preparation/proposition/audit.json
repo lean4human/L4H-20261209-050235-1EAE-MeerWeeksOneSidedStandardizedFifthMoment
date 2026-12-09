@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Atoms at a support endpoint are permitted, as in the paper's two-point laws.",
+      "clause": "real-probability-law",
+      "conclusion": "The real-law representation preserves moment integrals and the probabilities of the endpoint events.",
+      "definitions": "Push the original real random variable forward to its Borel law and use the identity random variable on that law.",
+      "dependencies": "Mathlib real Borel measurable space and probability measures.",
+      "hypotheses": "The instance IsProbabilityMeasure μ gives total mass one.",
+      "nonvacuity": "For example, the uniform law on the two values 0 and 2 has mean 1 and positive variance.",
+      "quantifiers": "Every Borel probability law on ℝ is included.",
+      "scope_and_credit": "Meer and Weeks, §1 Eq. (1) and §3.3, use distributions of one real random variable and discuss discrete and continuous laws.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A law can have an unbounded tail on the side opposite the asserted endpoint.",
+      "clause": "finite-fifth-absolute-moment",
+      "conclusion": "All moments used in the standardized expression are finite.",
+      "definitions": "Bochner integrability of the measurable nonnegative fifth absolute power is finiteness of this expectation.",
+      "dependencies": "Bochner integrability over a finite measure.",
+      "hypotheses": "On a probability law, a finite fifth absolute moment implies integrability of lower powers and of the centered fifth power. Conversely, a finite centered fifth absolute moment and finite m imply a finite raw fifth absolute moment.",
+      "nonvacuity": "Every finitely supported law satisfies the moment hypothesis.",
+      "quantifiers": "Each probability law in the assertion has finite E[|X|⁵].",
+      "scope_and_credit": "Meer and Weeks, Eqs. (1)–(2) and (44), use finite ordinary central moments. Absolute integrability realizes those expectations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A real mean of zero causes no singularity when v>0.",
+      "clause": "standardized-fifth-moment",
+      "conclusion": "Lean d₅ is the signed fifth central moment divided by σ⁵.",
+      "definitions": "centralMoment id k μ is the integral of (x−m)^k, with the standard normalization σ=√v. The denominator v^(5/2) in Eq. (2) equals σ⁵.",
+      "dependencies": "Mathlib centralMoment and Real.sqrt.",
+      "hypotheses": "The variance is positive and the absolute moment controls all integrals.",
+      "nonvacuity": "A symmetric two-point law around m has d₅=0.",
+      "quantifiers": "The same mean, variance and standardized moment are used for both implications of each law.",
+      "scope_and_credit": "Meer and Weeks, §1 Eqs. (1)–(2) and §3.3 Eq. (40).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A point mass has v=0 and lies outside the hypotheses.",
+      "clause": "positive-variance",
+      "conclusion": "The standard deviation is positive. Together with an almost-sure endpoint bound, it forces strict separation of the mean from that endpoint.",
+      "definitions": "v is the second central moment.",
+      "dependencies": "The second central moment and positivity of Real.sqrt on positive reals.",
+      "hypotheses": "Positive variance is the nondegeneracy condition for dividing by σ⁵.",
+      "nonvacuity": "Two distinct atoms with positive masses give positive variance.",
+      "quantifiers": "The implications apply to every admitted law with v>0.",
+      "scope_and_credit": "Meer and Weeks, Eq. (2) and §2.4, use a nondegenerate distribution for the standardized and shifted ratios.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean's total inverse assigns a value at zero. The two inequalities only evaluate the function at positive arguments.",
+      "clause": "two-point-expression",
+      "conclusion": "meerWeeksFifthBound agrees with F wherever the proposition evaluates it, and the expression is odd.",
+      "definitions": "Setting n=5 in Eq. (43) gives the four powers z³−z+z⁻¹−z⁻³. Inverse power notation agrees with (z⁻¹)³ in Lean.",
+      "dependencies": "Real inverse and natural powers.",
+      "hypotheses": "Positive variance and the relevant almost-sure endpoint bound make the ratio σ/(m−L) or σ/(U−m) positive.",
+      "nonvacuity": "For equal positive distances from the mean, z=1 and F(1)=0.",
+      "quantifiers": "The two-point algebraic formula applies at each nonzero argument used in the inequalities.",
+      "scope_and_credit": "Meer and Weeks, §3.3 Eqs. (43)–(44), derive the two-point expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L is an inclusive bound. Translating by −L establishes m−L>0.",
+      "clause": "lower-endpoint-bound",
+      "conclusion": "F(σ/(m−L))≤D₅ matches Eq. (44).",
+      "definitions": "The argument σ/(m−L) is Eq. (44)'s ratio after cancellation, extended to m=0 by the shifted form in Eq. (28).",
+      "dependencies": "The central moment definition and meerWeeksFifthBound. The pinned upstream lower_bound uses a quadratic minorant of the fifth power on the half-line.",
+      "hypotheses": "The lower endpoint satisfies L≤X almost surely. The law has finite fifth absolute moment and v>0.",
+      "nonvacuity": "The two-point law with atoms L and m+v/(m−L), with probabilities fixed by m, attains equality.",
+      "quantifiers": "For every real L and every admitted law bounded below by L almost surely.",
+      "scope_and_credit": "Meer and Weeks posed the universal inequality in Eq. (44) and gave simulations in Fig. 2b. The later TrureTuring result supplies a proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "U is an inclusive bound, and U−m>0 follows from the lower-gap argument applied after reflection.",
+      "clause": "reflected-upper-endpoint-bound",
+      "conclusion": "The lower inequality for the reflected law reads F(σ/(U−m))≤−D₅. Rearranging gives the frozen upper inequality D₅≤−F(σ/(U−m)).",
+      "definitions": "Under X↦−X the lower endpoint is −U, the mean is −m, the variance is v and the standardized fifth moment is −D₅.",
+      "dependencies": "Eq. (43)'s signed argument and the reflection convention in Eqs. (28)–(29). The fixed upstream upper_bound uses Measure.map under real negation.",
+      "hypotheses": "The upper endpoint satisfies X≤U almost surely. The law has finite fifth absolute moment and v>0.",
+      "nonvacuity": "The reflection of the lower two-point construction attains equality.",
+      "quantifiers": "For every real U and every admitted law bounded above by U almost surely.",
+      "scope_and_credit": "Meer and Weeks state the upper conjecture immediately after Eq. (44). The fixed TrureTuring result proves it by reflecting the same probability law.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbb13105f491a33be429e6193d6a0c8c5f88d1dffa495dd244c9b8312ab21933",
+  "repository": "lean4human/L4H-20261209-050235-1EAE-MeerWeeksOneSidedStandardizedFifthMoment",
+  "reviewer_operation": "site-review-n_OWY_eKjpqYYHZp1QNHglf_RIlk2v_YG48GNEGRIaA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 3.3 explicitly conjectures Eq. (44) and states the analogous upper endpoint immediately afterward. Eq. (43) with a equal to the upper endpoint uses the negative argument σ/(m−U), or equivalently the reflection convention in §2.4 negates the standardized odd moment. The English and Chinese statements and Lean encode both implications under the same law, integrability and variance conditions. The two-point evaluation already established in the paper supplies equality for each one-sided set of fixed mean, variance and endpoint. The later Lean result proves the two universal inequalities for the exact frozen proposition.",
+  "source_digest": "4713a1e6221828760d3995df430e4fda7509a5270ff4ccf22a15cf2872543529",
+  "target_id": "proposition"
+}
